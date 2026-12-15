@@ -1,0 +1,198 @@
+/* Restaurant Listing Page - styles */
+
+/* ----- General ----- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+  color: #222;
+}
+
+/* ----- Step 1: Header (Flexbox) ----- */
+header {
+  background: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+}
+
+.logo { font-size: 24px; font-weight: bold; color: #e23744; }
+
+nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: #333;
+  text-decoration: none;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.25s ease;
+}
+nav a:hover { color: #e23744; border-bottom-color: #e23744; }
+
+/* Visible focus ring for keyboard users */
+a:focus, button:focus { outline: 3px solid #1e88e5; outline-offset: 2px; }
+
+.login-btn, .explore-btn {
+  background: #e23744;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.login-btn:hover, .explore-btn:hover { background: #c42a36; }
+.login-btn:active, .explore-btn:active { transform: scale(0.97); }
+
+/* ----- Step 2: Promotional banner ----- */
+.banner {
+  background: linear-gradient(135deg, #e23744, #ff8a5c);
+  color: white;
+  text-align: center;
+  padding: 70px 20px;
+}
+
+/* Fade-in + slide up when the page loads */
+.banner-content { animation: fadeUp 0.9s ease; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.banner h1 { margin: 0 0 10px; font-size: 38px; }
+.banner h1::before { content: "★ "; color: #ffd54f; }    /* decorative symbol */
+.banner p { margin: 0 0 24px; font-size: 18px; }
+
+.explore-btn { background: white; color: #e23744; font-weight: bold; }
+.explore-btn:hover { background: #ffe9ea; }
+
+/* ----- Step 3: Restaurant grid (Flexbox + flex-wrap) ----- */
+.restaurants { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+.section-heading {
+  display: inline-block;
+  position: relative;
+  margin: 0 0 28px;
+  font-size: 30px;
+}
+
+/* Big coloured first letter */
+.section-heading::first-letter { font-size: 40px; color: #e23744; }
+
+/* Underline bar under the heading */
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 4px;
+  margin-top: 6px;
+  background: #e23744;
+  border-radius: 2px;
+}
+
+.restaurant-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Desktop: 3 cards per row */
+.restaurant-card {
+  width: calc((100% - 48px) / 3);
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border-top: 4px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.25s ease;
+  animation: cardEntrance 0.6s ease both;
+}
+
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Card image and offer badge */
+.image-wrap { position: relative; }
+.image-wrap img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.offer {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #e23744;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+.info { padding: 14px 16px 18px; }
+.info h3 { margin: 0 0 4px; font-size: 20px; }
+.category { margin: 0 0 10px; color: #777; }
+.details { margin: 0; font-size: 14px; color: #444; }
+
+/* ----- Step 4: Pseudo-classes ----- */
+.restaurant-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Cards 1, 3 and 5 get a coloured top border */
+.restaurant-card:nth-child(odd) { border-top-color: #1e88e5; }
+
+/* Card 1 is the featured restaurant */
+.restaurant-card:first-child {
+  border: 3px solid gold;
+  position: relative;
+}
+.restaurant-card:first-child::after {
+  content: "Featured";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: gold;
+  color: #222;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+/* ----- Step 6: Responsive ----- */
+/* Tablet: 2 cards per row */
+@media (max-width: 992px) {
+  .restaurant-card { width: calc((100% - 24px) / 2); }
+}
+
+/* Mobile: 1 card per row, header wraps */
+@media (max-width: 767px) {
+  .restaurant-card { width: 100%; }
+
+  .header-container { flex-wrap: wrap; gap: 12px; justify-content: center; }
+  nav ul { flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .banner h1 { font-size: 28px; }
+}
