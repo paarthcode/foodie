@@ -1,114 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Restaurants Near You</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome To Quick Bite</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="home">
+    <header class="site-header">
+        <div class="header-container">
+            <a class="brand" href="#home">
+                <img src="logo.webp" alt="Quick Bite Burger Logo">
+                <span>Quick <strong>Bite</strong></span>
+            </a>
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="#home">Home</a>
+                <a href="#restaurants">Restaurants</a>
+                <a href="#offers">Offers</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="btn-login" type="button">Login</button>
+        </div>
+    </header>
 
-  <header>
-    <div class="header-container">
-      <div class="logo">🍴 FoodGo</div>
-      <nav>
-        <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="#restaurants">Restaurants</a></li>
-          <li><a href="#">Offers</a></li>
-          <li><a href="#">Contact</a></li>
-        </ul>
-      </nav>
-      <button class="login-btn">Login</button>
-    </div>
-  </header>
+    <main>
+        <section class="hero-banner" id="offers">
+            <div class="banner-content">
+                <span class="banner-tag">HOT DEALS &amp; LIGHTNING-FAST DELIVERY</span>
+                <h1 class="banner-heading">Discover the Best Restaurants Near You</h1>
+                <p class="banner-subtitle">
+                    Craving wood-fired pizza, spicy biryani, or fresh sushi? Browse top-rated
+                    local kitchens with exclusive discounts delivered straight to your doorstep.
+                </p>
+                <a href="#restaurants" class="btn-explore">Explore Restaurants</a>
+            </div>
+        </section>
 
-  <section class="banner">
-    <div class="banner-content">
-      <h1>Discover the Best Restaurants Near You</h1>
-      <p>Order from your favourite places and get food delivered fast.</p>
-      <button class="explore-btn">Explore Restaurants</button>
-    </div>
-  </section>
+        <section class="restaurants-section" id="restaurants">
+            <div class="section-header">
+                <h2 class="section-heading">Popular Restaurants Near You</h2>
+                <p class="showing-text">Showing 6 curated restaurants open for delivery</p>
+            </div>
+            <div class="restaurant-grid">
+                <article class="restaurant-card is-featured">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Spice Route Kitchen Tandoori Platter" loading="lazy">
+                        <span class="offer-badge">20% OFF</span>
+                        <span class="featured-badge">★ Featured</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title-row">
+                            <h3>Spice Route Kitchen</h3>
+                            <span class="rating">★ 4.9</span>
+                        </div>
+                        <p class="cuisine">Indian • North Indian • Tandoori</p>
+                        <hr class="card-divider">
+                        <div class="card-footer">
+                            <div class="meta-row"><span>25–30 mins</span><span>Min: $12</span></div>
+                            <button class="btn-menu" type="button">View Menu</button>
+                        </div>
+                    </div>
+                </article>
 
-  <section class="restaurants" id="restaurants">
-    <h2 class="section-heading">Popular Restaurants Near You</h2>
+                <article class="restaurant-card">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Napoli Woodfire Pizza" loading="lazy">
+                        <span class="offer-badge badge-green">Free Delivery</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title-row">
+                            <h3>Napoli Woodfire Pizzeria</h3>
+                            <span class="rating">★ 4.7</span>
+                        </div>
+                        <p class="cuisine">Italian • Woodfire Pizza • Pasta</p>
+                        <hr class="card-divider">
+                        <div class="card-footer">
+                            <div class="meta-row"><span>30–35 mins</span><span>Min: $15</span></div>
+                            <button class="btn-menu" type="button">View Menu</button>
+                        </div>
+                    </div>
+                </article>
 
-    <div class="restaurant-grid">
+                <article class="restaurant-card">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Golden Dragon Dim Sum" loading="lazy">
+                        <span class="offer-badge">15% OFF</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title-row">
+                            <h3>Golden Dragon Wok</h3>
+                            <span class="rating">★ 4.6</span>
+                        </div>
+                        <p class="cuisine">Chinese • Dim Sum • Schezwan</p>
+                        <hr class="card-divider">
+                        <div class="card-footer">
+                            <div class="meta-row"><span>20–25 mins</span><span>Min: $10</span></div>
+                            <button class="btn-menu" type="button">View Menu</button>
+                        </div>
+                    </div>
+                </article>
 
-      <article class="restaurant-card">
-        <div class="image-wrap">
-          <img src="images/spice.svg" alt="Spice Route">
-          <span class="offer">20% OFF</span>
-        </div>
-        <div class="info">
-          <h3>Spice Route</h3>
-          <p class="category">Indian</p>
-          <p class="details">⭐ 4.6 &nbsp;|&nbsp; 🕒 30-40 min &nbsp;|&nbsp; Min order ₹200</p>
-        </div>
-      </article>
+                <article class="restaurant-card">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Urban Smash Burger" loading="lazy">
+                        <span class="offer-badge badge-purple">Buy 1 Get 1</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title-row">
+                            <h3>Urban Smash Burgers</h3>
+                            <span class="rating">★ 4.8</span>
+                        </div>
+                        <p class="cuisine">Fast Food • Gourmet Burgers • Fries</p>
+                        <hr class="card-divider">
+                        <div class="card-footer">
+                            <div class="meta-row"><span>15–20 mins</span><span>Min: $8</span></div>
+                            <button class="btn-menu" type="button">View Menu</button>
+                        </div>
+                    </div>
+                </article>
 
-      <article class="restaurant-card">
-        <div class="image-wrap">
-          <img src="images/wok.svg" alt="Golden Wok">
-          <span class="offer">Free Delivery</span>
-        </div>
-        <div class="info">
-          <h3>Golden Wok</h3>
-          <p class="category">Chinese</p>
-          <p class="details">⭐ 4.4 &nbsp;|&nbsp; 🕒 25-35 min &nbsp;|&nbsp; Min order ₹250</p>
-        </div>
-      </article>
+                <article class="restaurant-card">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Sakura Sushi Rolls" loading="lazy">
+                        <span class="offer-badge badge-green">Free Delivery</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title-row">
+                            <h3>Sakura Sushi &amp; Ramen</h3>
+                            <span class="rating">★ 4.9</span>
+                        </div>
+                        <p class="cuisine">Japanese • Sushi Rolls • Ramen</p>
+                        <hr class="card-divider">
+                        <div class="card-footer">
+                            <div class="meta-row"><span>35–40 mins</span><span>Min: $18</span></div>
+                            <button class="btn-menu" type="button">View Menu</button>
+                        </div>
+                    </div>
+                </article>
 
-      <article class="restaurant-card">
-        <div class="image-wrap">
-          <img src="images/napoli.svg" alt="Bella Napoli">
-          <span class="offer">15% OFF</span>
-        </div>
-        <div class="info">
-          <h3>Bella Napoli</h3>
-          <p class="category">Italian</p>
-          <p class="details">⭐ 4.7 &nbsp;|&nbsp; 🕒 35-45 min &nbsp;|&nbsp; Min order ₹300</p>
-        </div>
-      </article>
+                <article class="restaurant-card">
+                    <div class="card-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="El Fuego Street Tacos" loading="lazy">
+                        <span class="offer-badge">25% OFF</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title-row">
+                            <h3>El Fuego Taqueria</h3>
+                            <span class="rating">★ 4.5</span>
+                        </div>
+                        <p class="cuisine">Mexican • Street Tacos • Burritos</p>
+                        <hr class="card-divider">
+                        <div class="card-footer">
+                            <div class="meta-row"><span>20–30 mins</span><span>Min: $10</span></div>
+                            <button class="btn-menu" type="button">View Menu</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
 
-      <article class="restaurant-card">
-        <div class="image-wrap">
-          <img src="images/barn.svg" alt="Burger Barn">
-          <span class="offer">Buy 1 Get 1</span>
+    <footer class="site-footer" id="contact">
+        <div class="footer-container">
+            <p class="footer-brand">Quick<span>Bite</span> Food Delivery</p>
+            <p class="footer-text">Delivering happiness from your favorite neighborhood kitchens.</p>
+            <p class="footer-contact-links">
+                <span>Support Email:</span>
+                <a href="mailto:help@quickbite.demo">help@quickbite.demo</a>
+            </p>
         </div>
-        <div class="info">
-          <h3>Burger Barn</h3>
-          <p class="category">Fast Food</p>
-          <p class="details">⭐ 4.2 &nbsp;|&nbsp; 🕒 20-30 min &nbsp;|&nbsp; Min order ₹150</p>
-        </div>
-      </article>
-
-      <article class="restaurant-card">
-        <div class="image-wrap">
-          <img src="images/sweet.svg" alt="Sweet Tooth Cafe">
-          <span class="offer">10% OFF</span>
-        </div>
-        <div class="info">
-          <h3>Sweet Tooth Cafe</h3>
-          <p class="category">Desserts</p>
-          <p class="details">⭐ 4.5 &nbsp;|&nbsp; 🕒 25-35 min &nbsp;|&nbsp; Min order ₹180</p>
-        </div>
-      </article>
-
-      <article class="restaurant-card">
-        <div class="image-wrap">
-          <img src="images/bowl.svg" alt="Green Bowl">
-          <span class="offer">Free Delivery</span>
-        </div>
-        <div class="info">
-          <h3>Green Bowl</h3>
-          <p class="category">Healthy</p>
-          <p class="details">⭐ 4.3 &nbsp;|&nbsp; 🕒 30-40 min &nbsp;|&nbsp; Min order ₹220</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
+    </footer>
 </body>
 </html>
